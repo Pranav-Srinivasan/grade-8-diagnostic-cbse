@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 9 Science Readiness — Diagnostic Test | Nadi Learning</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,200;9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2B7A8E;
+      --primary-dark: #1E5F6F;
+      --primary-darker: #174B58;
+      --primary-light: #E6F2F5;
+      --primary-pale: #F0F7F9;
+      --bg: #F7F5F0;
+      --text: #1C2D33;
+      --text-muted: #6B7C84;
+      --text-faint: #9AABB3;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Progress Bar ── */
+    .progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--primary-light);
+      z-index: 100;
+      transition: opacity 0.4s var(--ease);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 0 2px 2px 0;
+      transition: width 0.6s var(--ease-out), background 0.4s var(--ease);
+    }
+    body.welcome-active .progress { opacity: 0; }
+    body.on-dark .progress { background: rgba(255,255,255,0.15); }
+    body.on-dark .progress-fill { background: rgba(255,255,255,0.85); }
+
+    /* ── Indicator ── */
+    .indicator {
+      position: fixed;
+      top: 4px; left: 0; right: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0.02em;
+      z-index: 90;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease), color 0.4s var(--ease);
+    }
+    .indicator.hidden { opacity: 0; }
+    body.on-dark .indicator { color: rgba(255,255,255,0.5); }
+
+    /* ── Slides Container ── */
+    .slides {
+      position: fixed;
+      inset: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+      pointer-events: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      will-change: transform, opacity;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 1;
+    }
+    .slide.past {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    /* ── Welcome Screen ── */
+    .welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px 110px;
+      background: var(--bg);
+    }
+    .welcome-logo {
+      width: 130px;
+      margin-bottom: 36px;
+      filter: drop-shadow(0 2px 8px rgba(43,122,142,0.12));
+    }
+    .welcome-title {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 500;
+      color: var(--primary-dark);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .welcome-subtitle {
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .welcome-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+    .pill {
+      padding: 6px 16px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .welcome-note {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 400px;
+    }
+
+    /* ── Chapter Intro ── */
+    .chapter-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px 110px;
+      background: linear-gradient(145deg, var(--primary-darker) 0%, var(--primary) 100%);
+      color: white;
+      overflow: hidden;
+    }
+    .chapter-bg-num {
+      font-family: var(--font-display);
+      font-size: 220px;
+      font-weight: 200;
+      opacity: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+      color: white;
+      user-select: none;
+      transition: none;
+    }
+    .chapter-intro.active .chapter-bg-num {
+      animation: chapterNumIn 0.7s 0.15s var(--ease) forwards;
+    }
+    .chapter-intro-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      opacity: 0;
+      margin-bottom: 12px;
+    }
+    .chapter-intro.active .chapter-intro-label {
+      animation: fadeUpIn 0.5s 0.25s var(--ease) forwards;
+    }
+    .chapter-intro-title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.2;
+      opacity: 0;
+      margin-bottom: 12px;
+    }
+    .chapter-intro.active .chapter-intro-title {
+      animation: fadeUpIn 0.5s 0.35s var(--ease) forwards;
+    }
+    .chapter-intro-desc {
+      font-size: 16px;
+      opacity: 0;
+      color: rgba(255,255,255,0.7);
+    }
+    .chapter-intro.active .chapter-intro-desc {
+      animation: fadeUpIn 0.5s 0.45s var(--ease) forwards;
+    }
+
+    @keyframes chapterNumIn {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+      to { opacity: 0.07; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Question Slides ── */
+    .question {
+      background: var(--bg);
+    }
+    .q-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 28px 110px;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .q-chapter {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      padding: 5px 14px;
+      background: var(--primary-light);
+      border-radius: 12px;
+    }
+    .q-num {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-faint);
+    }
+    .q-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+    .q-image {
+      margin: 4px 0 28px;
+      text-align: center;
+    }
+    .q-image img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      background: white;
+      padding: 8px;
+    }
+    .q-body {
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .scenario {
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+    .part {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 10px;
+      margin-bottom: 22px;
+    }
+    .part-label {
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.75;
+    }
+    .part p {
+      margin: 0;
+    }
+    .hint {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .single-question {
+      color: var(--text);
+    }
+
+    /* ── End Screen ── */
+    .end-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 28px 110px;
+      background: var(--bg);
+    }
+    .end-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .end-badge svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .end-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .end-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 360px;
+      line-height: 1.6;
+    }
+    .end-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .end-grid-group {
+      text-align: center;
+    }
+    .end-grid-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+      margin-bottom: 8px;
+    }
+    .end-grid-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .end-grid-q {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .end-grid-q:hover {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.1);
+    }
+    .end-grid-q:active {
+      transform: scale(0.95);
+    }
+    .end-logo {
+      width: 80px;
+      margin-top: 32px;
+      opacity: 0.35;
+    }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 28px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      background: linear-gradient(to bottom, transparent 0%, var(--bg) 45%);
+      transition: background 0.4s var(--ease);
+    }
+    body.on-dark .nav {
+      background: linear-gradient(to bottom, transparent 0%, var(--primary-darker) 45%);
+    }
+    .nav-btn {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:active { transform: scale(0.96); }
+
+    .nav-btn.primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 16px rgba(43,122,142,0.25);
+    }
+    .nav-btn.primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 6px 20px rgba(43,122,142,0.35);
+      transform: translateY(-1px);
+    }
+    .nav-btn.primary:active {
+      transform: translateY(0) scale(0.97);
+    }
+    body.on-dark .nav-btn.primary {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    body.on-dark .nav-btn.primary:hover {
+      background: #f0f0f0;
+    }
+
+    .nav-btn.secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid #D0D5D8;
+    }
+    .nav-btn.secondary:hover {
+      background: white;
+      border-color: #B0B8BC;
+    }
+    body.on-dark .nav-btn.secondary {
+      color: rgba(255,255,255,0.7);
+      border-color: rgba(255,255,255,0.3);
+    }
+    body.on-dark .nav-btn.secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .nav-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav.centered {
+      justify-content: center;
+    }
+    .nav.centered .nav-btn.hidden {
+      display: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .welcome-title { font-size: 32px; }
+      .welcome-subtitle { font-size: 17px; }
+      .chapter-intro-title { font-size: 32px; }
+      .chapter-bg-num { font-size: 160px; }
+      .q-content { padding: 52px 20px 110px; }
+      .q-title { font-size: 24px; }
+      .q-image img { max-height: 240px; }
+      .end-grid { gap: 16px; }
+      .end-grid-q { width: 34px; height: 34px; font-size: 12px; }
+      .nav-btn { padding: 12px 24px; font-size: 14px; }
+      .pill { font-size: 12px; padding: 5px 12px; }
+    }
+
+    @media (max-width: 380px) {
+      .welcome-title { font-size: 28px; }
+      .q-title { font-size: 22px; }
+      .chapter-intro-title { font-size: 28px; }
+      .chapter-bg-num { font-size: 120px; }
+    }
+
+    /* ── Accessibility ── */
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: opacity 0.2s ease; transform: none !important; }
+      .slide.past { transform: none !important; }
+      .chapter-intro.active .chapter-bg-num,
+      .chapter-intro.active .chapter-intro-label,
+      .chapter-intro.active .chapter-intro-title,
+      .chapter-intro.active .chapter-intro-desc {
+        animation: none;
+        opacity: 1;
+      }
+      .chapter-bg-num { opacity: 0.07 !important; transform: translate(-50%, -50%) !important; }
+    }
+
+    .nav-btn:focus-visible, .end-grid-q:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    /* Scrollbar styling */
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-track { background: transparent; }
+    .slide::-webkit-scrollbar-thumb { background: #CDD3D6; border-radius: 3px; }
+    .slide::-webkit-scrollbar-thumb:hover { background: #B0B8BC; }
+  </style>
+</head>
+<body class="welcome-active">
+
+  <!-- Progress Bar -->
+  <div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Indicator -->
+  <div class="indicator hidden" id="indicator"></div>
+
+  <!-- ═══════════════════ SLIDES ═══════════════════ -->
+  <main class="slides" id="slides">
+
+    <!-- ── Slide 0: Welcome ── -->
+    <div class="slide welcome active" data-type="welcome">
+      <img src="nadi-logo.png" alt="Nadi Learning" class="welcome-logo">
+      <h1 class="welcome-title">Grade 9 Science Readiness</h1>
+      <p class="welcome-subtitle">Diagnostic Test</p>
+      <div class="welcome-divider"></div>
+      <div class="chapter-pills">
+        <span class="pill">Part 1 &middot; Knowledge Recall</span>
+        <span class="pill">Part 2 &middot; Application</span>
+        <span class="pill">Part 3 &middot; Deep Exploration</span>
+      </div>
+      <p class="welcome-note">15 questions across 3 sections.<br>Take your time and think through each one.</p>
+    </div>
+
+    <!-- ── Slide 1: Part 1 Intro ── -->
+    <section class="slide chapter-intro" data-type="chapter">
+      <div class="chapter-bg-num">1</div>
+      <span class="chapter-intro-label">Part 1</span>
+      <h2 class="chapter-intro-title">Knowledge Recall</h2>
+      <p class="chapter-intro-desc">Health, Disease, Matter &amp; Particles</p>
+    </section>
+
+    <!-- ── Slide 2: Q1 — Two Types of Disease ── -->
+    <article class="slide question" data-type="question" data-q="1" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 1 of 15</span>
+        </div>
+        <h2 class="q-title">Two Types of Disease</h2>
+        <div class="q-body">
+          <p class="single-question">What is the difference between a communicable and a non-communicable disease? Give one example of each.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 3: Q2 — The Body's Shield ── -->
+    <article class="slide question" data-type="question" data-q="2" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 2 of 15</span>
+        </div>
+        <h2 class="q-title">The Body's Shield</h2>
+        <div class="q-body">
+          <p class="single-question">How does a vaccine help the body protect itself against a disease?</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 4: Q3 — A Doctor's Advice ── -->
+    <article class="slide question" data-type="question" data-q="3" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 3 of 15</span>
+        </div>
+        <h2 class="q-title">A Doctor's Advice</h2>
+        <div class="q-body">
+          <p class="single-question">If a person is advised to reduce sugar and oil in their diet and exercise regularly, which non-communicable disease are they likely trying to manage or prevent?</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 5: Q4 — The Particle Puzzle ── -->
+    <article class="slide question" data-type="question" data-q="4" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 4 of 15</span>
+        </div>
+        <h2 class="q-title">The Particle Puzzle</h2>
+        <div class="q-image">
+          <img src="particle_states.png" alt="Three boxes showing different particle arrangements: State A with tightly packed particles in a grid, State B with loosely packed particles, and State C with widely spaced particles">
+        </div>
+        <div class="q-body">
+          <p class="single-question">Identify the three states of matter based on the particle arrangements shown in the image above. Label State A, State B, and State C.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 6: Q5 — Room to Move ── -->
+    <article class="slide question" data-type="question" data-q="5" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 5 of 15</span>
+        </div>
+        <h2 class="q-title">Room to Move</h2>
+        <div class="q-body">
+          <p class="single-question">In which state of matter (solid, liquid, or gas) is the interparticle space the maximum, and what property does this give to that state?</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 7: Q6 — The Vanishing Sugar ── -->
+    <article class="slide question" data-type="question" data-q="6" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 6 of 15</span>
+        </div>
+        <h2 class="q-title">The Vanishing Sugar</h2>
+        <div class="q-body">
+          <p class="single-question">When you dissolve sugar in water, the sugar &lsquo;disappears&rsquo;. What happens to the constituent particles of the sugar?</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 8: Q7 — Waterborne Danger ── -->
+    <article class="slide question" data-type="question" data-q="7" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 7 of 15</span>
+        </div>
+        <h2 class="q-title">Waterborne Danger</h2>
+        <div class="q-body">
+          <p class="single-question">Name one disease that is spread through contaminated water and food.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 9: Q8 — Turning Up the Heat ── -->
+    <article class="slide question" data-type="question" data-q="8" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 8 of 15</span>
+        </div>
+        <h2 class="q-title">Turning Up the Heat</h2>
+        <div class="q-body">
+          <p class="single-question">What happens to the movement of particles in a liquid when it is heated to its boiling point?</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 10: Q9 — The Squeeze Test ── -->
+    <article class="slide question" data-type="question" data-q="9" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 9 of 15</span>
+        </div>
+        <h2 class="q-title">The Squeeze Test</h2>
+        <div class="q-body">
+          <p class="single-question">Explain why a solid cannot be compressed easily compared to a gas.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 11: Q10 — The Right Medicine ── -->
+    <article class="slide question" data-type="question" data-q="10" data-ch="Knowledge Recall">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 1 &middot; Knowledge Recall</span>
+          <span class="q-num">Question 10 of 15</span>
+        </div>
+        <h2 class="q-title">The Right Medicine</h2>
+        <div class="q-body">
+          <p class="single-question">A doctor prescribes antibiotics to a patient. Is the patient likely suffering from a bacterial infection or a viral infection? Why?</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 12: Part 2 Intro ── -->
+    <section class="slide chapter-intro" data-type="chapter">
+      <div class="chapter-bg-num">2</div>
+      <span class="chapter-intro-label">Part 2</span>
+      <h2 class="chapter-intro-title">Application &amp; Reasoning</h2>
+      <p class="chapter-intro-desc">Solutions, Displacement &amp; Density</p>
+    </section>
+
+    <!-- ── Slide 13: Q11 — Salt vs. Sand ── -->
+    <article class="slide question" data-type="question" data-q="11" data-ch="Application &amp; Reasoning">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 2 &middot; Application</span>
+          <span class="q-num">Question 11 of 15</span>
+        </div>
+        <h2 class="q-title">Salt vs. Sand</h2>
+        <div class="q-body">
+          <p class="single-question">Ria has two identical glasses of water. She adds a spoonful of salt to the first glass and stirs until it dissolves. She adds a handful of sand to the second glass and stirs, but the sand settles at the bottom. Why does salt form a uniform mixture (solution) while sand forms a non-uniform mixture?</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 14: Q12 — The Stone in Water ── -->
+    <article class="slide question" data-type="question" data-q="12" data-ch="Application &amp; Reasoning">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 2 &middot; Application</span>
+          <span class="q-num">Question 12 of 15</span>
+        </div>
+        <h2 class="q-title">The Stone in Water</h2>
+        <div class="q-image">
+          <img src="water_displacement.png" alt="Two setups: Setup X shows a container with water at 50 mL, Setup Y shows the same container with a stone submerged and water level at 58 mL">
+        </div>
+        <div class="q-body">
+          <p class="scenario">Observe the experiment shown above where a stone is lowered into a measuring cylinder containing water.</p>
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>What is the initial volume of water (Setup X)?</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>What is the final volume indicated by the water level (Setup Y)?</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(c)</span>
+            <p>Calculate the volume of the stone.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 15: Q13 — Mystery Bubbles ── -->
+    <article class="slide question" data-type="question" data-q="13" data-ch="Application &amp; Reasoning">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 2 &middot; Application</span>
+          <span class="q-num">Question 13 of 15</span>
+        </div>
+        <h2 class="q-title">Mystery Bubbles</h2>
+        <div class="q-body">
+          <p class="single-question">If you leave a glass of cold water out on a warm day, you might see tiny bubbles form on the inside of the glass before the water boils. Based on the solubility of gases, explain where these bubbles come from and why they form as the water warms up.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 16: Q14 — The Floating Giant ── -->
+    <article class="slide question" data-type="question" data-q="14" data-ch="Application &amp; Reasoning">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 2 &middot; Application</span>
+          <span class="q-num">Question 14 of 15</span>
+        </div>
+        <h2 class="q-title">The Floating Giant</h2>
+        <div class="q-body">
+          <p class="single-question">A piece of iron sinks in water, but a large ship made of iron floats. Using the concept of density (Density = Mass/Volume), explain how the shape and design of the ship allow it to float despite being made of a heavy material.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 17: Part 3 Intro ── -->
+    <section class="slide chapter-intro" data-type="chapter">
+      <div class="chapter-bg-num">3</div>
+      <span class="chapter-intro-label">Part 3</span>
+      <h2 class="chapter-intro-title">Deep Exploration</h2>
+      <p class="chapter-intro-desc">An Open-ended Case Study</p>
+    </section>
+
+    <!-- ── Slide 18: Q15 — The Disappearing Sugar ── -->
+    <article class="slide question" data-type="question" data-q="15" data-ch="Deep Exploration">
+      <div class="q-content">
+        <div class="q-header">
+          <span class="q-chapter">Part 3 &middot; Deep Exploration</span>
+          <span class="q-num">Question 15 of 15</span>
+        </div>
+        <h2 class="q-title">The Disappearing Sugar</h2>
+        <div class="q-body">
+          <p class="scenario">You dissolve a spoonful of sugar into a full glass of water.</p>
+          <div class="part">
+            <span class="part-label">(a)</span>
+            <p>Where did the sugar go? Did the water level rise significantly?</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(b)</span>
+            <p>If you weigh the glass of water before adding the sugar, and then weigh it again after the sugar is completely dissolved, will it weigh the same, more, or less? Why?</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(c)</span>
+            <p>You keep adding more and more sugar to the water and stirring. Eventually, the sugar stops dissolving and just sits at the bottom of the glass. Why did it stop dissolving? Is the water &ldquo;full&rdquo;?</p>
+          </div>
+          <div class="part">
+            <span class="part-label">(d)</span>
+            <p>You take the glass with the undissolved sugar at the bottom and heat it up on a stove. What do you observe happening to the undissolved sugar? Based on the particles of matter, explain <em>why</em> heating the water changes its ability to dissolve the sugar. Does heating the water create more space?</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Slide 19: End Screen ── -->
+    <div class="slide end-screen" data-type="end">
+      <div class="end-badge">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2 class="end-title">All 15 Questions Complete</h2>
+      <p class="end-subtitle">Great work going through all the questions. Time to discuss your thinking with your tutor!</p>
+      <div class="end-grid">
+        <div class="end-grid-group">
+          <span class="end-grid-label">Recall 1&ndash;5</span>
+          <div class="end-grid-dots">
+            <button class="end-grid-q" data-target="2" aria-label="Go to Question 1">1</button>
+            <button class="end-grid-q" data-target="3" aria-label="Go to Question 2">2</button>
+            <button class="end-grid-q" data-target="4" aria-label="Go to Question 3">3</button>
+            <button class="end-grid-q" data-target="5" aria-label="Go to Question 4">4</button>
+            <button class="end-grid-q" data-target="6" aria-label="Go to Question 5">5</button>
+          </div>
+        </div>
+        <div class="end-grid-group">
+          <span class="end-grid-label">Recall 6&ndash;10</span>
+          <div class="end-grid-dots">
+            <button class="end-grid-q" data-target="7" aria-label="Go to Question 6">6</button>
+            <button class="end-grid-q" data-target="8" aria-label="Go to Question 7">7</button>
+            <button class="end-grid-q" data-target="9" aria-label="Go to Question 8">8</button>
+            <button class="end-grid-q" data-target="10" aria-label="Go to Question 9">9</button>
+            <button class="end-grid-q" data-target="11" aria-label="Go to Question 10">10</button>
+          </div>
+        </div>
+        <div class="end-grid-group">
+          <span class="end-grid-label">Application</span>
+          <div class="end-grid-dots">
+            <button class="end-grid-q" data-target="13" aria-label="Go to Question 11">11</button>
+            <button class="end-grid-q" data-target="14" aria-label="Go to Question 12">12</button>
+            <button class="end-grid-q" data-target="15" aria-label="Go to Question 13">13</button>
+            <button class="end-grid-q" data-target="16" aria-label="Go to Question 14">14</button>
+          </div>
+        </div>
+        <div class="end-grid-group">
+          <span class="end-grid-label">Exploration</span>
+          <div class="end-grid-dots">
+            <button class="end-grid-q" data-target="18" aria-label="Go to Question 15">15</button>
+          </div>
+        </div>
+      </div>
+      <img src="nadi-logo.png" alt="Nadi Learning" class="end-logo">
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+  <nav class="nav" id="nav">
+    <button class="nav-btn secondary hidden" id="btnBack" aria-label="Previous">&#8592; Back</button>
+    <button class="nav-btn primary" id="btnNext" aria-label="Next">Begin &#8594;</button>
+  </nav>
+
+  <!-- ═══════════════════ SCRIPT ═══════════════════ -->
+  <script>
+    (function() {
+      const slides = document.querySelectorAll('.slide');
+      const progressFill = document.getElementById('progressFill');
+      const progressBar = document.getElementById('progressBar');
+      const indicator = document.getElementById('indicator');
+      const btnBack = document.getElementById('btnBack');
+      const btnNext = document.getElementById('btnNext');
+      const nav = document.getElementById('nav');
+
+      let current = 0;
+      let transitioning = false;
+      const TRANSITION_MS = 500;
+      const TOTAL = slides.length;
+
+      /* ── Navigate to a specific slide ── */
+      function goTo(index) {
+        if (transitioning || index < 0 || index >= TOTAL || index === current) return;
+        transitioning = true;
+
+        // Update slide classes
+        slides.forEach((s, i) => {
+          s.classList.remove('active', 'past');
+          if (i < index) s.classList.add('past');
+          else if (i === index) s.classList.add('active');
+        });
+
+        // Scroll the new slide to top
+        slides[index].scrollTop = 0;
+
+        current = index;
+        updateUI();
+
+        setTimeout(() => { transitioning = false; }, TRANSITION_MS);
+      }
+
+      function next() {
+        if (current < TOTAL - 1) goTo(current + 1);
+      }
+
+      function back() {
+        if (current > 0) goTo(current - 1);
+      }
+
+      /* ── Update all UI elements ── */
+      function updateUI() {
+        const slide = slides[current];
+        const type = slide.dataset.type;
+
+        // Progress bar
+        const pct = current === 0 ? 0 : (current / (TOTAL - 1)) * 100;
+        progressFill.style.width = pct + '%';
+        progressBar.setAttribute('aria-valuenow', Math.round(pct));
+
+        // Body classes
+        document.body.classList.toggle('welcome-active', type === 'welcome');
+        document.body.classList.toggle('on-dark', type === 'chapter');
+
+        // Indicator
+        if (type === 'question') {
+          indicator.classList.remove('hidden');
+          indicator.textContent = 'Question ' + slide.dataset.q + ' of 15';
+        } else {
+          indicator.classList.add('hidden');
+        }
+
+        // Navigation buttons
+        if (type === 'welcome') {
+          btnBack.classList.add('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.innerHTML = 'Begin &#8594;';
+          nav.classList.add('centered');
+        } else if (type === 'end') {
+          btnBack.classList.remove('hidden');
+          btnNext.classList.add('hidden');
+          nav.classList.add('centered');
+        } else if (type === 'chapter') {
+          btnBack.classList.remove('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.innerHTML = 'Continue &#8594;';
+          nav.classList.remove('centered');
+        } else {
+          btnBack.classList.remove('hidden');
+          btnNext.classList.remove('hidden');
+          btnNext.innerHTML = 'Next &#8594;';
+          nav.classList.remove('centered');
+
+          // Last question: change to "Finish"
+          if (slide.dataset.q === '15') {
+            btnNext.innerHTML = 'Finish &#10003;';
+          }
+        }
+      }
+
+      /* ── Event Listeners ── */
+      btnNext.addEventListener('click', next);
+      btnBack.addEventListener('click', back);
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' || e.key === 'Enter') next();
+        else if (e.key === 'ArrowLeft') back();
+      });
+
+      // Touch/swipe support
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+      document.addEventListener('touchend', function(e) {
+        const dx = touchStartX - e.changedTouches[0].screenX;
+        const dy = touchStartY - e.changedTouches[0].screenY;
+        // Only trigger if horizontal swipe is dominant and long enough
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx > 0) next();
+          else back();
+        }
+      }, { passive: true });
+
+      // End screen grid: jump to any question
+      document.querySelectorAll('.end-grid-q').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          goTo(parseInt(this.dataset.target));
+        });
+      });
+
+      // Initial state
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
